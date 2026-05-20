@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Worker Registration</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(to right, #0d6efd, #198754);
+            font-family: Arial, sans-serif;
+        }
+
+        .register-card {
+            border-radius: 20px;
+        }
+
+        h3 {
+            font-weight: bold;
+        }
+
+        label {
+            font-weight: 500;
+        }
+
+        .form-control {
+            border-radius: 10px;
+        }
+
+        .btn-register {
+            border-radius: 30px;
+            padding: 10px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .btn-register:hover {
+            background-color: #198754;
+            border-color: #198754;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container mt-5 mb-5">
+    <div class="card shadow p-4 register-card">
+        <h3 class="text-center mb-4">Worker Registration</h3>
+
+        <!-- ✅ enctype added -->
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>Full Name</label>
+                    <input type="text" name="name" class="form-control"
+                        placeholder="Enter your full name" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Phone Number</label>
+                    <input type="text" name="phone"
+                        class="form-control" placeholder="Enter your mobile number" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>Work Category</label>
+                    <input type="text" name="work_type"
+                        class="form-control" placeholder="Electrician / Plumber / Mason / Painter" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>City</label>
+                    <input type="text" name="city"
+                        class="form-control" placeholder="Enter your city or district" required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label>Daily Wage (₹)</label>
+                <input type="number" name="daily_rate"
+                    class="form-control" placeholder="Enter your per day charge" required>
+            </div>
+
+            <!-- 🔥 ID Verification Section -->
+            <hr>
+            <h5 class="mb-3">ID Verification</h5>
+
+            <div class="mb-3">
+                <label>Select ID Type</label>
+                <select name="id_type" class="form-control">
+                    <option value="">-- Select ID Type --</option>
+                    <option value="aadhaar">Aadhaar Card</option>
+                    <option value="pan">PAN Card</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label>ID Number</label>
+                <input type="text" name="id_number"
+                    placeholder="Enter ID Number"
+                    class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <label>Upload ID Proof</label>
+                <input type="file" name="id_proof"
+                    class="form-control">
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 btn-register">
+                Register
+            </button>
+
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
